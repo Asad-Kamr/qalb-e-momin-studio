@@ -4,6 +4,7 @@ import {AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVid
 import raw from './data/naat_lyrics.json';
 import {extras} from './data/translations';
 import {Background} from './Background';
+import {SceneBackground} from './SceneBackground';
 import {AudioVisualizer} from './AudioVisualizer';
 import {IntroOverlay} from './IntroOverlay';
 import {LyricLine} from './LyricLine';
@@ -24,7 +25,7 @@ export const NaatVideo: React.FC<NaatProps> = ({
   showIntro,
   showVisualizer,
   showLightSweep,
-  wordByWordReveal = true,
+  dynamicScenes,
 }) => {
   const {fps} = useVideoConfig();
   const frame = useCurrentFrame();
@@ -56,7 +57,9 @@ export const NaatVideo: React.FC<NaatProps> = ({
   return (
     <AbsoluteFill style={{backgroundColor: theme.palette.bgDeep}}>
       <AudioPlayer src={staticFile('naat.mp4')} />
-      <Background theme={theme} />
+
+      {/* ON: har sher ke meaning ke mutabiq badalte scenes. OFF: purana theme-based background */}
+      {dynamicScenes ? <SceneBackground theme={theme} /> : <Background theme={theme} />}
 
       {/* Audio-reactive visualizer (switch se on/off) */}
       {showVisualizer ? <AudioVisualizer theme={theme} src={staticFile('naat.mp4')} /> : null}
@@ -70,7 +73,6 @@ export const NaatVideo: React.FC<NaatProps> = ({
             durationInFrames={duration}
             theme={theme}
             showLightSweep={showLightSweep}
-            wordByWordReveal={wordByWordReveal}
           />
         </Sequence>
       ))}

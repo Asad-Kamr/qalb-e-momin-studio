@@ -1,34 +1,41 @@
-﻿export interface Extra {
-  translation: string; // Roman English translation
-  arabic?: string;     // Arabic text, where an ayat / durood / Arabic phrase appears
-}
+﻿// Har sher ke piche chalne wala scene (SceneBackground.tsx isi se scene chunta hai)
+export type SceneId =
+  | 'salaam-light'
+  | 'moonlight-lake'
+  | 'madinah-journey'
+  | 'qiyamat-awe'
+  | 'kaaba-sanctuary';
+
+export type Extra = {
+  roman?: string;
+  arabic?: string; // sirf ayat / durood / Arabic misra ke liye
+  scene?: SceneId; // is sher ke waqt kaun sa background chale
+};
 
 export const extras: Record<number, Extra> = {
+  // "Salaam": rehmat ki roshni
   0: {
-    translation:
-      "These colours of the spring garden, these flowers and the bloom of every flower",
+    roman: 'Salaam',
+    scene: 'salaam-light',
   },
+  // "Koi husn-e-amal paas mere nahin": khamoshi, chand aur jheel ki tanhai
   1: {
-    translation: "Are but the washing of the dust of Your blessed footsteps",
+    roman: 'Koi husn-e-amal paas mere nahin',
+    scene: 'moonlight-lake',
   },
+  // "Phans na jaaun qayamat mein Maula kahin": qayamat ka khauf
   2: {
-    translation: "It is the splendour of that very washing that has come to bloom",
+    roman: 'Phans na jaaun qayamat mein Maula kahin',
+    scene: 'qiyamat-awe',
   },
-  3: {
-    translation: "O Muhammad ﷺ, light personified",
-  },
-  4: {
-    translation: "O my Beloved, O my Master",
-  },
-  5: {
-    translation: "O Muhammad ﷺ, light personified",
-  },
-  6: {
-    arabic: "مَا أَجْمَلَكَ",
-    translation: "How beautiful You are! Such is Your face",
-  },
-  7: {
-    arabic: "مَا أَحْسَنَكَ",
-    translation: "How excellent You are! Such is Your character",
-  },
+
+  // Naye sher ke liye misal (id wahi jo naat_lyrics.json mein hai):
+  // 3: {
+  //   roman: '...',
+  //   scene: 'madinah-journey',   // Madinah, Rasool-e-Pak, ya safar ka zikr
+  // },
+  // 4: {
+  //   roman: '...',
+  //   scene: 'kaaba-sanctuary',   // Kaaba, Hajj, Umrah ya Haram ka zikr
+  // },
 };

@@ -1,11 +1,6 @@
 import {z} from 'zod';
 
-export type Word = {
-  word: string;
-  start: number;
-  end: number;
-  probability?: number;
-};
+export type Word = {word: string; start: number; end: number; probability?: number};
 
 export type Segment = {
   id: number;
@@ -15,6 +10,7 @@ export type Segment = {
   words?: Word[];
 };
 
+// themes.ts ke ThemeId ke barabar
 export const THEME_ID_LIST = [
   'YT-RoyalEmerald',
   'FB-MadinahNight',
@@ -24,6 +20,7 @@ export const THEME_ID_LIST = [
   'IG-MoonlightLake',
 ] as const;
 
+// Is schema ki wajah se Studio ke right sidebar mein switches aur text boxes nazar aate hain
 export const naatSchema = z.object({
   themeId: z.enum(THEME_ID_LIST),
   channelName: z.string(),
@@ -32,19 +29,18 @@ export const naatSchema = z.object({
   showIntro: z.boolean(),
   showVisualizer: z.boolean(),
   showLightSweep: z.boolean(),
-  wordByWordReveal: z.boolean(),
   dynamicScenes: z.boolean(),
 });
 
 export type NaatProps = z.infer<typeof naatSchema>;
 
+// Root.tsx mein defaultProps ke liye
 export const NAAT_DEFAULTS: Omit<NaatProps, 'themeId'> = {
   channelName: 'قلبِ مومن',
-  naatTitle: 'Ye Rang Bahar e Gulshan',
+  naatTitle: 'Koi Husn-e-Amal Paas Mere Nahin',
   reciterName: 'Qalb E Momin',
   showIntro: true,
   showVisualizer: true,
   showLightSweep: true,
-  wordByWordReveal: true,
   dynamicScenes: true,
 };
